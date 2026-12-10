@@ -301,3 +301,14 @@
   const tickClock = () => clocks.forEach((c) => (c.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: c.dataset.tz, hour: "2-digit", minute: "2-digit" })));
   tickClock(); setInterval(tickClock, 30000);
 })();
+
+/* reels: play only while on screen */
+(() => {
+  const vids = document.querySelectorAll(".reel video");
+  if (!vids.length || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
+  }), { threshold: 0.35 });
+  vids.forEach((v) => io.observe(v));
+})();
