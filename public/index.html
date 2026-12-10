@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="orbit.css">
 </head>
 <body class="is-loading">
 
@@ -78,6 +79,36 @@
   <section class="manifesto">
     <p class="eyebrow">( 01 ) — The problem</p>
     <p class="manifesto__text" data-words>Most businesses are invisible online. Slow sites, stock photos, zero enquiries. We fix that with websites that load fast, look premium and turn visitors into customers — then we bring the traffic with content and ads that actually perform.</p>
+  </section>
+
+  <!-- ORBIT SHOWREEL -->
+  <section class="orbit" id="showreel" aria-label="BATMEDIA showreel">
+    <div class="orbit__stage">
+      <div class="orbit__hud">
+        <div>
+          <p class="eyebrow">( Showreel ) — Ads &amp; motion</p>
+          <h2 class="h2">Step inside<br><em>our showreel.</em></h2>
+        </div>
+        <div class="orbit__side">
+          <p>Ads, motion graphics and promo reels we made. Drag or scroll to look around.</p>
+          <button class="orbit__sound" type="button" aria-pressed="false"><i></i><em>Turn sound on</em></button>
+        </div>
+      </div>
+      <div class="orbit__floor"></div>
+      <div class="orbit__ring">
+        <div class="orbit__card" data-title="Shop motion reel"><video src="assets/reels/promo/shop.mp4" poster="assets/reels/promo/shop.jpg" muted loop playsinline preload="none"></video><span>Shop motion reel</span></div>
+        <div class="orbit__card" data-title="Lighting website reel"><video src="assets/reels/promo/g_cheshno.mp4" poster="assets/reels/promo/g_cheshno.jpg" muted loop playsinline preload="none"></video><span>Lighting website reel</span></div>
+        <div class="orbit__card" data-title="Layer-scroll website ad"><video src="assets/reels/promo/strata.mp4" poster="assets/reels/promo/strata.jpg" muted loop playsinline preload="none"></video><span>Layer-scroll website ad</span></div>
+        <div class="orbit__card" data-title="Restaurant website reel"><video src="assets/reels/promo/g_arabeska.mp4" poster="assets/reels/promo/g_arabeska.jpg" muted loop playsinline preload="none"></video><span>Restaurant website reel</span></div>
+        <div class="orbit__card" data-title="3D phone reel"><video src="assets/reels/promo/phone.mp4" poster="assets/reels/promo/phone.jpg" muted loop playsinline preload="none"></video><span>3D phone reel</span></div>
+        <div class="orbit__card" data-title="Hotel website reel"><video src="assets/reels/promo/g_scoutlodge.mp4" poster="assets/reels/promo/g_scoutlodge.jpg" muted loop playsinline preload="none"></video><span>Hotel website reel</span></div>
+        <div class="orbit__card" data-title="Website promo reel"><video src="assets/reels/promo/website.mp4" poster="assets/reels/promo/website.jpg" muted loop playsinline preload="none"></video><span>Website promo reel</span></div>
+        <div class="orbit__card" data-title="Vet clinic website reel"><video src="assets/reels/promo/g_supervet.mp4" poster="assets/reels/promo/g_supervet.jpg" muted loop playsinline preload="none"></video><span>Vet clinic website reel</span></div>
+        <div class="orbit__card" data-title="Leather brand website reel"><video src="assets/reels/promo/g_donsleather.mp4" poster="assets/reels/promo/g_donsleather.jpg" muted loop playsinline preload="none"></video><span>Leather brand website reel</span></div>
+        <div class="orbit__card" data-title="Contractor website reel"><video src="assets/reels/promo/g_skj.mp4" poster="assets/reels/promo/g_skj.jpg" muted loop playsinline preload="none"></video><span>Contractor website reel</span></div>
+      </div>
+      <p class="orbit__now">Now playing — <b></b></p>
+    </div>
   </section>
 
   <!-- WORK -->
@@ -269,5 +300,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="main.js"></script>
+<script src="orbit.js"></script>
 </body>
 </html>
