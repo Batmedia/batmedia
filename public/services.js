@@ -8,7 +8,7 @@
   const yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear();
 
   /* reels: play only while on screen */
-  const vids = $$(".reel video");
+  const vids = $$(".reel video, .mreel video, .mfeat video");
   if (vids.length && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       const v = e.target;
@@ -16,6 +16,20 @@
     }), { threshold: 0.35 });
     vids.forEach((v) => io.observe(v));
   }
+
+  /* featured motion reel: sound toggle (starts muted) */
+  $$(".mfeat").forEach((f) => {
+    const v = $("video", f), b = $(".mfeat__sound", f);
+    if (!v || !b) return;
+    const toggle = () => {
+      v.muted = !v.muted;
+      b.setAttribute("aria-pressed", String(!v.muted));
+      b.setAttribute("aria-label", v.muted ? "Turn sound on" : "Turn sound off");
+      if (!v.muted) { if (v.preload === "none") v.preload = "auto"; v.play().catch(() => {}); }
+    };
+    b.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+    v.addEventListener("click", toggle);
+  });
 
   /* mobile menu (works without GSAP) */
   const nav = $(".nav"), menu = $(".menu"), burger = $(".nav__burger");
@@ -103,7 +117,7 @@
   $$(".reveal").forEach((el) => {
     gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%" } });
   });
-  $$(".incl, .svc, .faq, .preels, .pwork").forEach((list) => {
+  $$(".incl, .svc, .faq, .preels, .pwork, .motion__row").forEach((list) => {
     gsap.from([...list.children], { opacity: 0, y: 40, duration: 1, ease: "expo.out", stagger: .08, scrollTrigger: { trigger: list, start: "top 82%" } });
   });
   const steps = $$(".step");

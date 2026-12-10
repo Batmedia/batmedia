@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: "/", destination: "/index.html" },
         // Service detail pages are static HTML in /public/services.
-        { source: "/services/:slug(websites|reels|ads|branding)", destination: "/services/:slug.html" },
+        { source: "/services/:slug(websites|reels|ads|branding|social|personal-branding|apps|ai-agents)", destination: "/services/:slug.html" },
       ],
     };
   },
