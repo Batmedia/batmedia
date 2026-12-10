@@ -24,22 +24,94 @@
   ];
   const track = $("#workTrack");
   const host = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+  // keyboard rows (flex weights) for the CSS MacBook deck
+  const KB = [
+    [1.5, ...Array(12).fill(1), 1],
+    [...Array(13).fill(1), 1.5],
+    [1.5, ...Array(12).fill(1), 1],
+    [1.8, ...Array(11).fill(1), 1.8],
+    [2.3, ...Array(10).fill(1), 2.3],
+    [1, 1, 1, 1.25, 5.4, 1.25, 1, "arrows"],
+  ];
+  const kbHTML = KB.map((r, ri) => `<div class="kb__row${ri === 0 ? " kb__row--fn" : ""}">${r.map((k) => k === "arrows"
+    ? `<span class="kb__arrows"><i></i><i></i><i></i><i></i></span>` : `<span style="flex:${k}"></span>`).join("")}</div>`).join("");
   track.innerHTML = WORK.filter((w) => w.live).map((w, i) => `
-    <a class="card${w.wide ? " card--wide" : ""}" href="${w.url}" target="_blank" rel="noopener" data-cursor="view">
-      <div class="card__frame">
-        <div class="card__bar"><i></i><i></i><i></i><span class="card__url">${host(w.url)}</span></div>
-        <div class="card__screen">
-          <img class="card__tall" src="assets/work/${w.slug}-tall.jpg" alt="" loading="lazy">
-          <img class="card__poster" src="assets/work/${w.slug}.jpg" alt="${w.name} website" ${i > 1 ? 'loading="lazy"' : ""}>
+    <a class="mbk-card is-closed${w.wide ? " mbk-card--wide" : ""}" href="${w.url}" target="_blank" rel="noopener" data-cursor="view" aria-label="${w.name} — visit ${host(w.url)}">
+      <div class="mbk__stage">
+        <div class="mbk" style="--d:${(i * 2.3) % 7}s">
+          <div class="mbk__lid">
+            <div class="mbk__face">
+              <div class="mbk__screen">
+                <i class="mbk__notch"></i>
+                <div class="mbk__bar"><i></i><i></i><i></i><span>${host(w.url)}</span></div>
+                <div class="mbk__view">
+                  <img class="mbk__poster" src="assets/work/${w.slug}.jpg" alt="${w.name} website" ${i > 1 ? 'loading="lazy"' : ""}>
+                  <img class="mbk__site" data-src="assets/work/${w.slug}-tall.jpg" alt="" aria-hidden="true">
+                </div>
+                <i class="mbk__glare"></i>
+              </div>
+            </div>
+            <div class="mbk__back"><img src="assets/bat.png" alt=""></div>
+          </div>
+          <div class="mbk__base">
+            <i class="mbk__shadow"></i>
+            <i class="mbk__hinge"></i>
+            <div class="mbk__deck">
+              <i class="mbk__spk"></i>
+              <div class="kb">${kbHTML}</div>
+              <i class="mbk__spk"></i>
+            </div>
+            <i class="mbk__pad"></i>
+            <i class="mbk__front"></i>
+          </div>
         </div>
       </div>
       <div class="card__info">
         <div><h3 class="card__name">${w.name}</h3><p class="card__cat">${w.cat}</p></div>
-        <span class="card__tag${w.tier === "Signature" ? " card__tag--sig" : ""}">${w.tier}</span>
+        <div class="mbk__tags"><span class="card__tag card__tag--live"><i></i>Live · ${host(w.url)} ↗</span></div>
       </div>
     </a>`).join("") + `
     <div class="card__end"><p>Your brand<br><em>could be next.</em></p>
       <a href="#contact" class="btn btn--pill magnetic" data-hover><span>Start a project</span></a></div>`;
+
+  /* ---------------- 3D MacBooks: open lid, auto-scroll screen, tilt ---------------- */
+  (() => {
+    const cards = $$(".mbk-card");
+    const live = new Set();
+    const load = (c) => { const im = $(".mbk__site", c); if (im.dataset.src) { im.onload = () => c.classList.add("is-loaded"); im.src = im.dataset.src; im.removeAttribute("data-src"); } };
+    if (reduced || !("IntersectionObserver" in window)) { cards.forEach((c) => { c.classList.remove("is-closed"); load(c); }); return; }
+    const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }), { rootMargin: "60% 60%" });
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const c = e.target;
+      if (e.isIntersecting) { load(c); live.add(c); c.classList.remove("is-closed"); c.classList.add("is-playing"); }
+      else { live.delete(c); c.classList.remove("is-playing"); }
+    }), { threshold: 0.3 });
+    cards.forEach((c) => {
+      c._m = { x: 0, y: 0, tx: 0, ty: 0, ry: 0, rx: 0 };
+      near.observe(c); io.observe(c);
+      if (!isTouch) {
+        c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c._m.tx = (e.clientX - r.left) / r.width - .5; c._m.ty = (e.clientY - r.top) / r.height - .5; });
+        c.addEventListener("pointerleave", () => { c._m.tx = c._m.ty = 0; });
+      }
+    });
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (!live.size) return;
+      const vw = innerWidth, vh = innerHeight, mobile = vw <= 900;
+      live.forEach((c) => {
+        const m = c._m, r = c.getBoundingClientRect();
+        m.x += (m.tx - m.x) * .08; m.y += (m.ty - m.y) * .08;
+        const nx = Math.max(-1, Math.min(1, (r.left + r.width / 2 - vw / 2) / (vw / 2)));
+        const ny = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+        const ry = mobile ? nx * -6 : nx * -22 + m.x * 16;
+        const rx = mobile ? -20 + ny * 6 : -20 - m.y * 8;
+        m.ry += (ry - m.ry) * .12; m.rx += (rx - m.rx) * .12;
+        c.style.setProperty("--ry", m.ry.toFixed(2) + "deg");
+        c.style.setProperty("--rx", m.rx.toFixed(2) + "deg");
+      });
+    };
+    requestAnimationFrame(tick);
+  })();
 
   /* ---------------- splitting ---------------- */
   function splitChars(el) {
@@ -236,18 +308,7 @@
     });
   });
   mm.add("(max-width: 900px)", () => {
-    $$(".card").forEach((c) => gsap.from(c, { opacity: 0, y: 60, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 88%" } }));
-  });
-
-  // cards: hover to auto-scroll the live screenshot
-  $$(".card").forEach((card) => {
-    const img = $(".card__tall", card), screen = $(".card__screen", card);
-    let tw;
-    card.addEventListener("pointerenter", () => {
-      const d = img.offsetHeight - screen.offsetHeight; if (d <= 0) return;
-      tw && tw.kill(); tw = gsap.to(img, { y: -d, duration: d / 420, ease: "none" });
-    });
-    card.addEventListener("pointerleave", () => { tw && tw.kill(); tw = gsap.to(img, { y: 0, duration: 1, ease: "expo.out" }); });
+    $$(".mbk-card").forEach((c) => gsap.from(c, { opacity: 0, y: 60, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 88%" } }));
   });
 
   // services rows stagger in
