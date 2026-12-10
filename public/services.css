@@ -141,3 +141,11 @@
 .acad__tracks p { color: var(--mute); font-size: 14px; }
 .acad__note { padding: 18px var(--pad) 0; color: var(--mute); font-size: 13px; }
 @media (max-width: 800px) { .acad__grid { grid-template-columns: 1fr; } .acad__card--tall { max-width: 340px; } .acad__tracks { grid-template-columns: 1fr 1fr; } }
+.enroll__form { margin: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; max-width: 900px; }
+.enroll__form label { display: grid; gap: 8px; font-size: 13px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.enroll__form input, .enroll__form select { font: inherit; font-size: 17px; text-transform: none; letter-spacing: 0; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid rgba(242,241,238,.3); padding: 10px 0; outline: none; border-radius: 0; }
+.enroll__form select option { color: #000; }
+.enroll__form input:focus, .enroll__form select:focus { border-color: var(--fg); }
+.enroll__form button { grid-column: 1 / -1; justify-self: start; margin-top: 10px; border: 0; cursor: pointer; }
+.enroll__fine { grid-column: 1 / -1; color: var(--mute); font-size: 13px; }
+@media (max-width: 700px) { .enroll__form { grid-template-columns: 1fr; } }

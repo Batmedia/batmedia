@@ -59,9 +59,9 @@
     <div class="phero__foot">
       <p class="phero__sub reveal">Short, clear video lessons from the BATMEDIA studio. Start free with Module 1: set up Claude Code on your Mac or Windows computer.</p>
       <div class="phero__actions reveal">
-        <a href="#lessons" class="btn btn--solid magnetic" data-hover><span>Start free</span></a>
-        <a href="https://wa.me/971543178016" target="_blank" rel="noopener" class="btn btn--ghost magnetic" data-hover><span>Ask about the course</span></a>
-      </div>
+        <a href="#enroll" class="btn btn--solid magnetic" data-hover><span>Enroll now</span></a>
+        <a href="#lessons" class="btn btn--ghost magnetic" data-hover><span>Start free</span></a>
+              </div>
     </div>
   </section>
 
@@ -97,16 +97,38 @@
     <p class="acad__note">Independent course by BATMEDIA. Not affiliated with Anthropic.</p>
   </section>
 
+  <section class="sec enroll" id="enroll">
+    <div class="sec__head">
+      <p class="eyebrow">( 03 ) — Enroll</p>
+      <h2 class="h2"><span class="split">Save your</span><br><span class="split"><em>seat.</em></span></h2>
+      <p class="sec__note reveal">Pick a track and send your details. We reply on WhatsApp with the next intake and how to join.</p>
+    </div>
+    <form class="enroll__form" id="enrollForm">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>WhatsApp number<input name="phone" type="tel" required autocomplete="tel" placeholder="+971"></label>
+      <label>Track
+        <select name="track" required>
+          <option>Setup (free)</option><option>Websites</option><option>Real estate video ads</option><option>Blender and YouTube</option><option>Not sure yet</option>
+        </select>
+      </label>
+      <label>Your computer
+        <select name="device"><option>Mac</option><option>Windows</option></select>
+      </label>
+      <button class="btn btn--big magnetic" type="submit" data-hover><span>Enroll now</span><i>↗</i></button>
+      <p class="enroll__fine">Opens WhatsApp with your details. Independent course by BATMEDIA. Not affiliated with Anthropic.</p>
+    </form>
+  </section>
+
   <section class="cta" id="contact">
-    <p class="eyebrow">( 03 ) — Join</p>
+    <p class="eyebrow">( 04 ) — Join</p>
     <h2 class="cta__title">
-      <span class="line"><span class="split">Want the</span></span>
-      <span class="line"><span class="split"><em>full course?</em></span></span>
+      <span class="line"><span class="split">Questions</span></span>
+      <span class="line"><span class="split"><em>first?</em></span></span>
     </h2>
     <div class="cta__actions">
+      <a class="btn btn--ghost magnetic" href="#enroll" data-hover><span>Enroll now</span></a>
       <a class="btn btn--big magnetic" href="https://wa.me/971543178016?text=Hi%2C%20I%27m%20interested%20in%20BATMEDIA%20Academy" target="_blank" rel="noopener" data-hover><span>Message us on WhatsApp</span><i>↗</i></a>
-      <a class="btn btn--ghost magnetic" href="/" data-hover><span>Back to BATMEDIA</span></a>
-    </div>
+          </div>
   </section>
 
 </main>
@@ -123,5 +145,13 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="/services.js"></script>
+<script>
+document.getElementById("enrollForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var f = new FormData(this);
+  var msg = "Hi BATMEDIA, I want to enroll in BATMEDIA Academy.\nName: " + f.get("name") + "\nWhatsApp: " + f.get("phone") + "\nTrack: " + f.get("track") + "\nComputer: " + f.get("device");
+  window.open("https://wa.me/971543178016?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+</script>
 </body>
 </html>
